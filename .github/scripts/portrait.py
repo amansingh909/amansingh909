@@ -3,7 +3,7 @@
 
 Usage: python3 .github/scripts/portrait.py profile-3d-contrib/profile-red.svg profile-3d-contrib/profile-red-portrait.svg
 
-The wide graph (1280 x 850) shrinks to about a quarter on a phone, so its text gets tiny. This stacks the
+The wide graph (1280 wide) shrinks to about a quarter on a phone, so its text gets tiny. This stacks the
 same parts in a 720-wide column instead: the 3D grid with its month labels, then the three stats side by
 side, then the language pie (scaled up), then the totals. The README shows it through a <picture> source
 with media="(max-width: 600px)", so desktops and phones held sideways keep the wide one.
@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 from stats import glyph_text
 
 SVG = "http://www.w3.org/2000/svg"
-W, WIDE_W, WIDE_H = 720, 1280, 850
+W, WIDE_W, WIDE_H = 720, 1280, 850    # WIDE_H is where the grid floor ends; months.py adds room below it
 S = W / WIDE_W          # the grid keeps its full width
 TOP = 40                # empty band above the grid in the wide version
 PIE_SCALE, TOTALS_SCALE = 1.2, 1.15

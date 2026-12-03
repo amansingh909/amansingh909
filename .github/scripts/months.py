@@ -7,6 +7,10 @@ The grid math copies the graph tool's (create-3d-contrib.ts in the pinned versio
 width/64 to the right and down at 30 degrees, each weekday moves the same distance to the left. The
 date range comes from the "YYYY-MM-DD / YYYY-MM-DD" text the tool prints in the corner, so no token
 is needed. Running it twice replaces the labels instead of stacking a second set.
+
+The grid's front corner touches the bottom of the canvas, so a month that starts in the newest week
+(Dec on Dec 1) would hang off the edge. The canvas grows by PAD pixels at the bottom to fit it. The
+original height is kept on the label group, so a second run doesn't grow it again.
 """
 import datetime
 import math
@@ -18,6 +22,7 @@ SVG = "http://www.w3.org/2000/svg"
 MARK = "profile-months"
 RANGE = re.compile(r">(\d{4}-\d{2}-\d{2}) / (\d{4}-\d{2}-\d{2})<")
 FLOOR = "0.866 0.5 -0.866 0.5"   # text x runs along the weeks, text y runs toward the viewer
+PAD = 22                         # extra canvas height for a label in the newest week
 
 
 class Grid:
@@ -63,10 +68,19 @@ def add_months(svg_text):
     first, last = (datetime.date.fromisoformat(s) for s in m.groups())
     ET.register_namespace("", SVG)
     root = ET.fromstring(svg_text)
+    floor_h = root.get("height")
     for el in [el for el in root if el.get("class") == MARK]:
+        floor_h = el.get("data-floor-height", floor_h)
         root.remove(el)
-    grid = Grid(float(root.get("width")), float(root.get("height")), first, last)
-    g = ET.SubElement(root, f"{{{SVG}}}g", {"class": MARK})
+    width, floor_h = root.get("width"), float(floor_h)
+    grid = Grid(float(width), floor_h, first, last)
+    canvas_h = f"{floor_h + PAD:g}"
+    root.set("height", canvas_h)
+    root.set("viewBox", f"0 0 {width} {canvas_h}")
+    for el in root:
+        if el.tag == f"{{{SVG}}}rect" and el.get("class") == "fill-bg":
+            el.set("height", canvas_h)
+    g = ET.SubElement(root, f"{{{SVG}}}g", {"class": MARK, "data-floor-height": f"{floor_h:g}"})
     for name, week in month_weeks(first, last):
         x, y = grid.point(week + 0.15, 7.0)
         t = ET.SubElement(g, f"{{{SVG}}}text", {"transform": f"matrix({FLOOR} {x:.2f} {y:.2f})",
