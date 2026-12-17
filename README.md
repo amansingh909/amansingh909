@@ -29,6 +29,7 @@ I'm Aman. I'm a computer science student. I build tools that are useful to me, l
   <br>
   <a href="https://github.com/amansingh909/gamepad-media-center-aggregator"><img src="assets/projects/gmca.svg" width="265" alt="GMCA for PS4. My fork. C++, libtorrent. A gamepad media center for Plex, Jellyfin, Emby and Stremio. In my fork I ported libtorrent to the PS4, so Stremio torrents stream right on the console with no PC. It also adds HDR video, subtitles, USB drives, Continue Watching synced with Stremio, and an option to run torrents through a Stremio streaming server on your network, like one behind a VPN. 9 releases, 1,000+ downloads."></a>
   <img src="assets/projects/redline.svg" width="265" alt="REDLINE. Python, Textual, Ollama. A terminal app for chatting with local AI models through Ollama, with a switch on every message to turn the model's thinking on or off. Saved sessions and quick model switching.">
+  <img src="assets/projects/wallpapr.svg" width="265" alt="Wallpapr. In development. Rust, GTK4, OpenGL. A lightweight live wallpaper app for the COSMIC desktop. It plays Wallpaper Engine scenes with their layers, effects and particles on the integrated GPU, and pauses when windows cover a screen or the laptop is on battery. Comes with a GTK app and a top panel icon.">
 </p>
 
 ### Open source contributions
